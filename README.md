@@ -18,32 +18,24 @@ npm run start
 ├── prisma/
 │   ├── schema.prisma
 │   ├── migrations/
-│   └── seed.ts
+│   └── dev.db
 ├── src/
 │   ├── config/
 │   │   ├── database.ts
 │   │   └── swagger.config.ts
 │   ├── controllers/
-│   │   ├── tutorial.controller.ts
-│   │   └── index.ts
-│   ├── models/
-│   │   └── index.ts (Prisma client)
+│   │   └── user.controller.ts
 │   ├── routes/
-│   │   ├── tutorial.routes.ts
+│   │   ├── user.routes.ts
 │   │   └── index.ts
 │   ├── services/
-│   │   ├── tutorial.service.ts
-│   │   └── index.ts
-│   ├── utils/
-│   │   ├── response.util.ts
-│   │   └── validation.util.ts
+│   │   └── user.service.ts
+│   ├── graphql/
+│   │   ├── schema.ts
+│   │   ├── resolvers.ts
+│   │   └── server.ts
 │   └── index.ts
-├── tests/
-│   ├── controllers/
-│   ├── services/
-│   └── utils/
 ├── .env
-├── .env.example
 ├── .gitignore
 ├── package.json
 ├── tsconfig.json
@@ -79,16 +71,74 @@ This opens a visual editor for your database at http://localhost:5555
 
 ## API Documentation
 
-Once the server is running, you can access the Swagger documentation at:
+Once the server is running, you can access:
+
+### REST API with Swagger
 ```
 http://localhost:8080/docs
 ```
 
+### GraphQL Playground
+```
+http://localhost:8080/graphql
+```
+
 ## Available Endpoints
 
-- `POST /api/users` - Create a new user
-- `GET /api/users` - Get all users
-- `GET /api/users/:id` - Get user by ID
-- `PUT /api/users/:id` - Update user by ID
-- `DELETE /api/users/:id` - Delete user by ID
+### REST API Endpoints
+All REST endpoints are prefixed with `/rest`
+
+- `POST /rest/users` - Create a new user
+- `GET /rest/users` - Get all users
+- `GET /rest/users/:id` - Get user by ID
+- `PUT /rest/users/:id` - Update user by ID
+- `DELETE /rest/users/:id` - Delete user by ID
+
+### GraphQL Endpoints
+
+#### Queries
+```graphql
+# Get all users
+query {
+  users {
+    id
+    name
+  }
+}
+
+# Get user by ID
+query {
+  user(id: 1) {
+    id
+    name
+  }
+}
+```
+
+#### Mutations
+```graphql
+# Create a new user
+mutation {
+  createUser(name: "John Doe") {
+    id
+    name
+  }
+}
+
+# Update a user
+mutation {
+  updateUser(id: 1, name: "Jane Doe") {
+    id
+    name
+  }
+}
+
+# Delete a user
+mutation {
+  deleteUser(id: 1) {
+    id
+    name
+  }
+}
+```
 

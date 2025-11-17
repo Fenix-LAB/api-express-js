@@ -26,7 +26,7 @@ const userController = new UserController();
 
 /**
  * @swagger
- * /api/users:
+ * /rest/users:
  *   post:
  *     summary: Create a new user
  *     tags: [Users]
@@ -55,7 +55,7 @@ router.post("/", userController.create);
 
 /**
  * @swagger
- * /api/users:
+ * /rest/users:
  *   get:
  *     summary: Get all users
  *     tags: [Users]
@@ -73,7 +73,7 @@ router.get("/", userController.findAll);
 
 /**
  * @swagger
- * /api/users/{id}:
+ * /rest/users/{id}:
  *   get:
  *     summary: Get user by ID
  *     tags: [Users]
@@ -98,7 +98,7 @@ router.get("/:id", userController.findOne);
 
 /**
  * @swagger
- * /api/users/{id}:
+ * /rest/users/{id}:
  *   put:
  *     summary: Update user by ID
  *     tags: [Users]
@@ -134,7 +134,7 @@ router.put("/:id", userController.update);
 
 /**
  * @swagger
- * /api/users/{id}:
+ * /rest/users/{id}:
  *   delete:
  *     summary: Delete user by ID
  *     tags: [Users]
