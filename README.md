@@ -34,22 +34,14 @@ npm run start
 │   ├── services/
 │   │   ├── tutorial.service.ts
 │   │   └── index.ts
-│   ├── middlewares/
-│   │   ├── error.middleware.ts
-│   │   ├── validation.middleware.ts
-│   │   └── index.ts
 │   ├── utils/
 │   │   ├── response.util.ts
 │   │   └── validation.util.ts
-│   ├── types/
-│   │   └── tutorial.types.ts
 │   └── index.ts
 ├── tests/
 │   ├── controllers/
 │   ├── services/
 │   └── utils/
-├── docs/
-│   └── api.md
 ├── .env
 ├── .env.example
 ├── .gitignore
