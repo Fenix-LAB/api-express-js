@@ -59,4 +59,9 @@ npm run start
 └── README.md
 ```
 
+## Init Prisma
+```
+npx prisma init --datasource-provider sqlite
+```
+This command creates a `prisma` folder with a `schema.prisma` file and a `.env` file for database configuration.
 
