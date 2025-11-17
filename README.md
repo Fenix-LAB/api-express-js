@@ -10,3 +10,53 @@ npm install
 ```
 npm run start
 ```
+
+# Structure folders:
+
+```
+/Users/chris/Documents/repositories/api-express-js/
+├── prisma/
+│   ├── schema.prisma
+│   ├── migrations/
+│   └── seed.ts
+├── src/
+│   ├── config/
+│   │   ├── database.ts
+│   │   └── swagger.config.ts
+│   ├── controllers/
+│   │   ├── tutorial.controller.ts
+│   │   └── index.ts
+│   ├── models/
+│   │   └── index.ts (Prisma client)
+│   ├── routes/
+│   │   ├── tutorial.routes.ts
+│   │   └── index.ts
+│   ├── services/
+│   │   ├── tutorial.service.ts
+│   │   └── index.ts
+│   ├── middlewares/
+│   │   ├── error.middleware.ts
+│   │   ├── validation.middleware.ts
+│   │   └── index.ts
+│   ├── utils/
+│   │   ├── response.util.ts
+│   │   └── validation.util.ts
+│   ├── types/
+│   │   └── tutorial.types.ts
+│   └── index.ts
+├── tests/
+│   ├── controllers/
+│   ├── services/
+│   └── utils/
+├── docs/
+│   └── api.md
+├── .env
+├── .env.example
+├── .gitignore
+├── package.json
+├── tsconfig.json
+├── server.ts
+└── README.md
+```
+
+
