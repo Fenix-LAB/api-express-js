@@ -19,8 +19,8 @@
     "nodejs",
     "crud"
   ],
-  "author": "bezkoder",
-  "license": "ISC",
+  "author": "chritian-rod-her",
+  "license": "MIT",
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/dotenv": "^6.1.1",
