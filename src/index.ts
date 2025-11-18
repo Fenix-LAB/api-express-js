@@ -37,7 +37,7 @@ export default class Server {
     app.use('/rest', new Routes().router);
   }
 
-  private async setupGraphQLServer(app: Application): Promise<void> {
-    await setupGraphQL(app);
+  private setupGraphQLServer(app: Application): void {
+    setupGraphQL(app);
   }
 }

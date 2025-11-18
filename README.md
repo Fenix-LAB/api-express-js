@@ -1,20 +1,10 @@
-# Simple Express Typescript API
-Build a simple REST API using Express and Typescript.
+# Simple Express TypeScript API
+Build a simple REST API with GraphQL using Express, TypeScript, Prisma and SQLite.
 
-## Project setup
-```
-npm install
-```
-
-### Run
-```
-npm run start
-```
-
-# Structure folders:
+## Project Structure
 
 ```
-/Users/chris/Documents/repositories/api-express-js/
+api-express-js/
 ├── prisma/
 │   ├── schema.prisma
 │   ├── migrations/
@@ -43,31 +33,35 @@ npm run start
 └── README.md
 ```
 
+## Project setup
+```bash
+npm install
+```
+
 ## Database Setup with Prisma
 
-### 1. Initialize Prisma (already done)
-```bash
-npx prisma init --datasource-provider sqlite
-```
-This command creates a `prisma` folder with a `schema.prisma` file and a `.env` file for database configuration.
-
-### 2. Generate Prisma Client
+### 1. Generate Prisma Client
 ```bash
 npx prisma generate
 ```
 This command generates the Prisma Client based on your schema.
 
-### 3. Create the database and apply migrations
+### 2. Create the database and apply migrations
 ```bash
 npx prisma migrate dev --name init
 ```
 This command creates the SQLite database file and applies the initial migration.
 
-### 4. View your database (optional)
+### 3. View your database (optional)
 ```bash
 npx prisma studio
 ```
 This opens a visual editor for your database at http://localhost:5555
+
+## Run the server
+```bash
+npm run start
+```
 
 ## API Documentation
 
@@ -77,11 +71,13 @@ Once the server is running, you can access:
 ```
 http://localhost:8080/docs
 ```
+Interactive Swagger UI to test REST endpoints.
 
-### GraphQL Playground
+### GraphQL Playground (GraphiQL)
 ```
 http://localhost:8080/graphql
 ```
+Interactive GraphiQL interface to test GraphQL queries and mutations in real-time with autocomplete and documentation.
 
 ## Available Endpoints
 
@@ -94,19 +90,22 @@ All REST endpoints are prefixed with `/rest`
 - `PUT /rest/users/:id` - Update user by ID
 - `DELETE /rest/users/:id` - Delete user by ID
 
-### GraphQL Endpoints
+### GraphQL Examples
 
-#### Queries
+Open http://localhost:8080/graphql and try these queries:
+
+#### Query - Get all users
 ```graphql
-# Get all users
 query {
   users {
     id
     name
   }
 }
+```
 
-# Get user by ID
+#### Query - Get user by ID
+```graphql
 query {
   user(id: 1) {
     id
@@ -115,25 +114,28 @@ query {
 }
 ```
 
-#### Mutations
+#### Mutation - Create user
 ```graphql
-# Create a new user
 mutation {
   createUser(name: "John Doe") {
     id
     name
   }
 }
+```
 
-# Update a user
+#### Mutation - Update user
+```graphql
 mutation {
   updateUser(id: 1, name: "Jane Doe") {
     id
     name
   }
 }
+```
 
-# Delete a user
+#### Mutation - Delete user
+```graphql
 mutation {
   deleteUser(id: 1) {
     id
@@ -142,3 +144,12 @@ mutation {
 }
 ```
 
+## Technologies Used
+
+- **Express.js** - Web framework
+- **TypeScript** - Type-safe JavaScript
+- **Prisma** - Modern ORM for database operations
+- **SQLite** - Lightweight database
+- **GraphQL** - Query language for APIs
+- **GraphiQL** - Interactive GraphQL playground
+- **Swagger** - REST API documentation and testing
