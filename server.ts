@@ -10,9 +10,9 @@ async function startServer() {
   app
     .listen(PORT, "localhost", function () {
       console.log(`Server is running on port ${PORT}.`);
-      console.log(`REST API: http://localhost:${PORT}/rest/users`);
-      console.log(`GraphQL Playground: http://localhost:${PORT}/graphql`);
-      console.log(`Swagger Docs: http://localhost:${PORT}/docs`);
+      // console.log(`REST API: http://localhost:${PORT}/rest/users`);
+      // console.log(`GraphQL Playground: http://localhost:${PORT}/graphql`);
+      // console.log(`Swagger Docs: http://localhost:${PORT}/docs`);
     })
     .on("error", (err: any) => {
       if (err.code === "EADDRINUSE") {
